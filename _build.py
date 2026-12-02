@@ -698,9 +698,9 @@ def tray_svg(n, label):
 START = f'''
 <div class="page-head">
   <div class="wrap">
-    <p class="kicker" style="color:var(--blue);font-weight:700;margin-bottom:14px">신학기 식판 세척 · 도입 안내</p>
-    <h1>신학기 식판 세척 부담,<br>저희가 덜어 드리겠습니다.</h1>
-    <p class="lead">선생님 · 원장님께. 급식 후 설거지, 소독, 건조, 보관까지 식기 관리 전 과정을 THE 좋은식판이 맡습니다. 3월 신학기를 앞두고 도입 상담을 받고 있습니다.</p>
+    <p class="kicker" style="color:var(--blue);font-weight:700;margin-bottom:14px">3찬 · 4찬 선택 · 신학기 도입 안내</p>
+    <h1>3찬 · 4찬, 원에 맞게 고르는<br>식판 세척 · 배송</h1>
+    <p class="lead">선생님 · 원장님께. 급식 방식에 맞는 3찬 또는 4찬 식판을 고르시면, 회수부터 6단계 살균 세척, 수축 포장, 매일 배송까지 맡아 드립니다. 3월 신학기를 앞두고 도입 상담을 받고 있습니다.</p>
     <div class="cta-btns">
       <a class="btn btn-fill btn-lg" href="contact.html">도입 상담 신청</a>
       <a class="btn btn-line btn-lg" href="{KAKAO}" target="_blank" rel="noopener">{I_CHAT}카카오톡 상담</a>
