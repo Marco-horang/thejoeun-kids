@@ -131,6 +131,7 @@ FOOTER = f'''
     <div class="ft-bot">
       <span>© {YEAR} 주식회사 더좋은. All rights reserved.</span>
       <span>대표 신동석 &nbsp;|&nbsp; 사업자등록번호 634-87-01123 &nbsp;|&nbsp; {ADDR}</span>
+      <a href="https://re-able.co.kr/">리에이블(RE:able) 법인 홈페이지</a>
     </div>
   </div>
 </footer>'''
@@ -140,6 +141,7 @@ LD_BUSINESS = json.dumps({
     "@type": "LocalBusiness",
     "name": "THE 좋은식판",
     "legalName": "주식회사 더좋은",
+    "parentOrganization": {"@type": "Organization", "name": "리에이블", "alternateName": "RE:able", "url": "https://re-able.co.kr/"},
     "description": "어린이집·유치원 식기를 매일 살균 세척해 수축 포장으로 배송하는 영유아 식기 케어 서비스",
     "url": SITE + "/",
     "telephone": "+82-1668-5243",
