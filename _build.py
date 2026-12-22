@@ -430,7 +430,7 @@ HOME = f'''
     <div class="eco-grid">
       <div class="eco"><div class="ic">{I_CYCLE}</div><h3>다시 쓰는 식판</h3><p>일회용 식기를 쓰지 않습니다. 스테인리스 식판을 살균 세척해 매일 다시 씁니다.</p><p class="fact">일회용 쓰레기 0</p></div>
       <div class="eco"><div class="ic">{I_DROP}</div><h3>세제 대신 물과 온도</h3><p>고온수와 초음파, 고압 헹굼이 세제의 역할을 대신합니다. 아이 몸에도, 물에도 부담을 줄입니다.</p><p class="fact">80℃ 고온수 · 초음파 세척</p></div>
-      <div class="eco"><div class="ic">{I_LEAF}</div><h3>환경경영 인증 사업장</h3><p>식기 케어 서비스 전 과정이 ISO 14001 환경경영시스템 인증을 받았습니다. 세척 상황을 분석해 분사량을 제어하는 AI 식기세척 장치 특허도 2건 등록했습니다.</p><p class="fact">ISO 14001 · 특허 2건</p></div>
+      <div class="eco"><div class="ic">{I_LEAF}</div><h3>환경경영 인증 사업장</h3><p>식기 케어 서비스 전 과정이 ISO 14001 환경경영시스템 인증을 받았습니다. 세척 상황을 분석해 분사량을 제어하는 AI 식기세척 장치 특허도 2건 등록했습니다.</p><p class="fact">ISO 14001 · AI 세척 특허 2건</p></div>
     </div>
   </div>
 </section>
@@ -831,9 +831,12 @@ ABOUT = f'''
       <div class="cert"><span class="no">ISO 45001</span><div><b>안전보건경영시스템 인증</b><span>인증범위 식기케어 서비스 · GMS Certification Services · OH250367</span></div></div>
       <div class="cert"><span class="no">특허</span><div><b>인공지능 분석에 따라 제어하는 식기세척 장치</b><span>특허청 등록 제10-2966388호 (2026-05-13)</span></div></div>
       <div class="cert"><span class="no">특허</span><div><b>운용 환경 변화에 따른 인공지능 식기 세척 장치</b><span>특허청 등록 제10-2984565호 (2026-06-26)</span></div></div>
+<div class="cert"><span class="no">특허</span><div><b>저울 누적 계량을 이용한 다품목 포장 검수 시스템 및 방법</b><span>지식재산처 등록 제10-3057267호 (2026-11-27)</span></div></div>
+<div class="cert"><span class="no">ESG 우수</span><div><b>ESG 우수 중소기업 확인</b><span>대·중소기업·농어업협력재단 · 제2026-0161호</span></div></div>
       <div class="cert"><span class="no">이노비즈</span><div><b>기술혁신형 중소기업 (등급 A)</b><span>중소벤처기업부 · 제250602-01406호</span></div></div>
       <div class="cert"><span class="no">메인비즈</span><div><b>경영혁신형 중소기업</b><span>중소벤처기업부 · 제260602-02032호</span></div></div>
       <div class="cert"><span class="no">벤처기업</span><div><b>벤처기업확인 (혁신성장유형)</b><span>벤처기업협회 · 제20241127030011호</span></div></div>
+<div class="cert"><span class="no">소셜벤처</span><div><b>소셜벤처기업 판별 인정</b><span>기술보증기금 · 제2026-01-2527호</span></div></div>
       <div class="cert"><span class="no">연구소</span><div><b>기업부설연구소 인정</b><span>한국산업기술진흥협회 · 제2025113301호</span></div></div>
       <div class="cert"><span class="no">상표</span><div><b>THE 좋은식판 상표등록 2건</b><span>특허청 제40-2327195호 · 제40-2327196호</span></div></div>
     </div>
@@ -911,7 +914,7 @@ PAGES = [
     ("partnership.html", "교육기관 도입 안내 | THE 좋은식판",
      "어린이집·유치원 선생님과 원장님을 위한 식기 케어 도입 안내. 설거지·소독·보관 부담 해소, 위생검사 결과지 제공, 도입 절차, 자주 묻는 질문과 서비스 지역.", PARTNER, False, LD_FAQ),
     ("about.html", "회사 소개 | THE 좋은식판",
-     "2019년 광명에서 시작한 영유아 식기 케어 서비스. ISO 14001·45001 인증, AI 식기세척 장치 특허 2건, 이노비즈·메인비즈·벤처기업 확인.", ABOUT, False),
+     "2019년 광명에서 시작한 영유아 식기 케어 서비스. ISO 14001·45001 인증, ESG 우수 중소기업 확인, AI 식기세척·포장 검수 특허 3건, 이노비즈·메인비즈·벤처기업 확인, 소셜벤처 판별.", ABOUT, False),
     ("contact.html", "신청 · 문의 | THE 좋은식판",
      "카카오톡 상담, 전화 1668-5243, 이메일로 서비스 신청과 도입 상담을 받습니다. 평일 09:00–18:00.", CONTACT, False),
     ("start.html", "신학기 도입 안내 | THE 좋은식판",
