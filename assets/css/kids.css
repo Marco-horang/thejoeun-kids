@@ -199,11 +199,13 @@ section{padding:var(--sec) 0}
 .stat-card .desc .sub,.infog .cap .sub{display:block;margin-top:4px;font-size:14px;color:var(--ink-3)}
 .stat-card .src{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-3)}
 
-/* ---------- 6단계 공정 (실제 순서이므로 번호 사용) ---------- */
+/* ---------- 5단계 공정 (실제 순서이므로 번호 사용) + 검수·포장 카드 ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .step{background:var(--white);border:1px solid var(--line);border-radius:var(--r-card);padding:28px 26px 30px}
 .step .no{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 10px;
   border-radius:var(--r-chip);background:var(--sky);color:var(--navy);font-size:14px;font-weight:700;margin-bottom:18px}
+.step.done{background:var(--sky);border-color:var(--sky-2)}
+.step.done .no{background:var(--navy);color:var(--white)}
 .step h3{font-size:21px;margin-bottom:8px}
 .step p{font-size:15.5px;line-height:1.62}
 .step .cond{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--blue);

@@ -100,13 +100,13 @@ FOOTER = f'''
     <div class="ft-grid">
       <div class="ft-brand">
         <img src="assets/logo/logo-h-white.png" alt="THE 좋은식판" width="1200" height="421">
-        <p>어린이집·유치원 식기를 매일 살균 세척해<br>수축 포장으로 배송하는 영유아 식기 케어 서비스입니다.</p>
+        <p>어린이집·유치원 식기를 매일 깨끗이 세척해<br>수축 포장으로 배송하는 영유아 식기 케어 서비스입니다.</p>
       </div>
       <div>
         <h5>서비스</h5>
         <ul>
           <li><a href="service.html">서비스 소개</a></li>
-          <li><a href="service.html#process">6단계 세척 공정</a></li>
+          <li><a href="service.html#process">5단계 세척 공정</a></li>
           <li><a href="report.html">안심 위생 리포트</a></li>
         </ul>
       </div>
@@ -142,7 +142,7 @@ LD_BUSINESS = json.dumps({
     "name": "THE 좋은식판",
     "legalName": "주식회사 더좋은",
     "parentOrganization": {"@type": "Organization", "name": "리에이블", "alternateName": "RE:able", "url": "https://re-able.co.kr/"},
-    "description": "어린이집·유치원 식기를 매일 살균 세척해 수축 포장으로 배송하는 영유아 식기 케어 서비스",
+    "description": "어린이집·유치원 식기를 매일 깨끗이 세척해 수축 포장으로 배송하는 영유아 식기 케어 서비스",
     "url": SITE + "/",
     "telephone": "+82-1668-5243",
     "email": EMAIL,
@@ -202,18 +202,20 @@ def shell(fname, title, desc, body, has_hero=False, extra_ld=None):
 
 # ---------- 공용 블록 ----------
 STEPS = [
-    ("01", "고온수 세척", "모든 세척과 헹굼을 80℃ 이상 고온수에서 진행합니다.", "80℃ 이상"),
-    ("02", "수류 불림 세척", "수류 펌핑 세척기의 고온수에 불려 굳은 오염을 떼어냅니다.", "1차 불림 세척"),
-    ("03", "초음파 버블 세척", "손이 닿지 않는 미세한 틈까지 초음파 버블로 씻어냅니다.", "미세 오염 제거"),
-    ("04", "고온·고압 헹굼", "대형 세척기에서 3차에 걸친 고온 고압 헹굼을 추가로 진행합니다.", "3차 헹굼"),
-    ("05", "고온 살균 건조", "120℃ 이상 고온 건조로 식중독균까지 사멸시킵니다.", "120℃ 이상"),
-    ("06", "위생 점검·수축 포장", "고온 살균과 전수 위생 점검을 마친 식기를 수축 포장해 당일 배송합니다.", "당일 배송"),
+    ("01", "애벌 불림", "약 60℃의 따뜻한 물에 담가 말라붙은 음식물을 불립니다.", "약 60℃"),
+    ("02", "애벌 브러시 세척", "식판은 돌아가는 브러시로 문지르고, 수저는 세찬 물줄기를 뿌려 남은 음식물을 떼어 냅니다.", "음식물 제거"),
+    ("03", "3단계 컨베이어 본세척", "컨베이어를 타고 지나가는 동안 많은 물을 세차게 뿌리며, 세 단계에 걸쳐 씻습니다.", "본세척"),
+    ("04", "헹굼 세척", "깨끗한 물을 세차게 뿌려 세제와 남은 찌꺼기를 씻어 냅니다.", "세제 제거"),
+    ("05", "열풍 건조", "뜨거운 바람을 쐬어 물기 없이 말립니다.", "물기 제거"),
 ]
 
 def steps_block():
     cards = "".join(
         f'<div class="step"><span class="no">{n}</span><h3>{t}</h3><p>{d}</p><span class="cond">{c}</span></div>'
         for n, t, d, c in STEPS)
+    cards += ('<div class="step done"><span class="no">세척을 마치면</span><h3>육안 검사와 수축 포장</h3>'
+              '<p>모두 눈으로 하나씩 검수합니다. 오염이 남으면 다시 씻고, 깨끗한 식기만 수축 포장해 원으로 보내드립니다.</p>'
+              '<span class="cond">매일 배송</span></div>')
     return f'<div class="steps">{cards}</div>'
 
 SHEET = '''
@@ -256,9 +258,9 @@ HOME = f'''
     <div class="hero-scrim"></div>
   </div>
   <div class="wrap hero-inner">
-    <p class="kicker">어린이집·유치원 식판 살균 세척 · 수축 포장 배송</p>
+    <p class="kicker">어린이집·유치원 식판 세척 · 수축 포장 배송</p>
     <h1>아이가 매일 쓰는 식판,<br>세제 한 방울도 남기지 않습니다.</h1>
-    <p class="lead">어린이집 식판을 매일 가져와 80℃ 고온수부터 120℃ 살균 건조까지 6단계 살균 세척을 거친 뒤, 수축 포장해 원으로 다시 보내드립니다.</p>
+    <p class="lead">어린이집 식판을 매일 가져와 애벌 불림부터 열풍 건조까지 5단계로 세척한 뒤, 수축 포장해 원으로 다시 보내드립니다.</p>
     <div class="hero-btns on-dark">
       <a class="btn btn-fill btn-lg" href="contact.html">우리 아이 식판 신청</a>
       <a class="btn btn-line btn-lg" href="partnership.html">원 도입 상담</a>
@@ -267,7 +269,7 @@ HOME = f'''
   <div class="cycle" aria-label="하루의 순환">
     <div class="wrap">
       <div class="cycle-item"><div class="when">회수</div><b>사용한 식기를 원에서 가져옵니다</b><span>설거지도, 보관도 원에서 하실 일이 없습니다</span></div>
-      <div class="cycle-item"><div class="when">세척</div><b>6단계 살균 세척 후 수축 포장</b><span>고온수 · 초음파 · 고압 헹굼 · 120℃ 건조</span></div>
+      <div class="cycle-item"><div class="when">세척</div><b>5단계 세척 후 수축 포장</b><span>불림 · 브러시 · 본세척 · 헹굼 · 열풍 건조</span></div>
       <div class="cycle-item"><div class="when">배송</div><b>매일 수축 포장 식기 배송</b><span>포장을 뜯어 바로 식탁에 올리면 됩니다</span></div>
     </div>
   </div>
@@ -294,7 +296,7 @@ HOME = f'''
       <div class="who">
         <span class="tag">선생님 · 원장님께</span>
         <h3>설거지와 소독, 보관 부담을 통째로 덜어드립니다</h3>
-        <p>식기는 저희가 준비하고, 살균 세척과 수축 포장, 매일 배송까지 맡습니다. 도입을 정하시면 학부모님 안내와 개별 신청 접수까지 함께 합니다.</p>
+        <p>식기는 저희가 준비하고, 세척과 수축 포장, 매일 배송까지 맡습니다. 도입을 정하시면 학부모님 안내와 개별 신청 접수까지 함께 합니다.</p>
         <ul>
           <li>급식 후 설거지·소독·건조 업무 해소</li>
           <li>정기 위생검사 결과지 제공</li>
@@ -311,7 +313,7 @@ HOME = f'''
     <div>
       <h2>설거지가 끝나도<br>세제는 식판에 남습니다.</h2>
       <p class="lead mt-16">가정에서든 원에서든 손 설거지로는 세제를 완전히 씻어내기 어렵습니다. 아이는 그 식판으로 하루 세 번 밥을 먹습니다.</p>
-      <p class="mt-16">THE 좋은식판은 세제에 기대지 않습니다. 80℃ 고온수, 초음파, 고압 헹굼, 120℃ 건조가 세제의 자리를 대신합니다.</p>
+      <p class="mt-16">THE 좋은식판은 본세척을 마친 뒤 깨끗한 물로 헹구는 단계를 따로 둡니다. 세제가 남았는지는 정기 위생검사로 확인합니다.</p>
     </div>
     <div class="infog" role="group" aria-label="아이 한 명이 1년간 삼키게 되는 세제의 양 인포그래픽">
           <p class="infog-heading">매일 쓰는 식판에 남은 세제,<br>1년 동안 쌓이면</p>
@@ -388,8 +390,8 @@ HOME = f'''
 <section id="process">
   <div class="wrap">
     <div class="sec-head">
-      <h2>6단계 살균 세척 공정</h2>
-      <p>사람 손으로는 할 수 없는 온도와 압력으로, 눈에 보이지 않는 잔류물까지 걷어냅니다.</p>
+      <h2>5단계 세척 공정</h2>
+      <p>불리고 문지르고, 세 단계로 씻어 헹군 뒤 뜨거운 바람으로 말립니다.</p>
     </div>
     {steps_block()}
     <div class="video-card">
@@ -399,7 +401,7 @@ HOME = f'''
       <div class="txt">
         <span class="cond">2분 48초</span>
         <h3 class="mt-16">세척 공정을 영상으로 보여드립니다</h3>
-        <p>회수된 식판이 6단계 공정을 거쳐 수축 포장되기까지, 편집 없이 전 과정을 담았습니다.</p>
+        <p>회수한 식판을 불리고 씻고 말려, 검사와 포장까지 마치는 모습을 담았습니다.</p>
       </div>
     </div>
   </div>
@@ -425,11 +427,11 @@ HOME = f'''
   <div class="wrap">
     <div class="sec-head">
       <h2>아이에게 좋은 방법이<br>지구에도 좋아야 합니다.</h2>
-      <p>일회용을 쓰지 않고, 세제에 기대지 않고, 환경경영 기준으로 운영합니다.</p>
+      <p>일회용을 쓰지 않고, 세제를 남기지 않고, 환경경영 기준으로 운영합니다.</p>
     </div>
     <div class="eco-grid">
-      <div class="eco"><div class="ic">{I_CYCLE}</div><h3>다시 쓰는 식판</h3><p>일회용 식기를 쓰지 않습니다. 스테인리스 식판을 살균 세척해 매일 다시 씁니다.</p><p class="fact">일회용 쓰레기 0</p></div>
-      <div class="eco"><div class="ic">{I_DROP}</div><h3>세제 대신 물과 온도</h3><p>고온수와 초음파, 고압 헹굼이 세제의 역할을 대신합니다. 아이 몸에도, 물에도 부담을 줄입니다.</p><p class="fact">80℃ 고온수 · 초음파 세척</p></div>
+      <div class="eco"><div class="ic">{I_CYCLE}</div><h3>다시 쓰는 식판</h3><p>일회용 식기를 쓰지 않습니다. 스테인리스 식판을 깨끗이 세척해 매일 다시 씁니다.</p><p class="fact">일회용 쓰레기 0</p></div>
+      <div class="eco"><div class="ic">{I_DROP}</div><h3>세제까지 씻어 내는 헹굼</h3><p>본세척을 마친 식기에 깨끗한 물을 세차게 뿌려 세제와 찌꺼기를 씻어 냅니다. 아이가 쓰는 식기라 헹굼을 따로 한 단계로 둡니다.</p><p class="fact">헹굼 세척 · 잔류세제 검사</p></div>
       <div class="eco"><div class="ic">{I_LEAF}</div><h3>환경경영 인증 사업장</h3><p>식기 케어 서비스 전 과정이 ISO 14001 환경경영시스템 인증을 받았습니다. 세척 상황을 분석해 분사량을 제어하는 AI 식기세척 장치 특허도 2건 등록했습니다.</p><p class="fact">ISO 14001 · AI 세척 특허 2건</p></div>
     </div>
   </div>
@@ -442,7 +444,7 @@ HOME = f'''
 SERVICE = f'''
 <div class="page-head">
   <div class="wrap">
-    <h1>매일 살균 세척을 마친 식기가<br>원으로 갑니다.</h1>
+    <h1>매일 깨끗이 세척한 식기가<br>원으로 갑니다.</h1>
     <p class="lead">회수부터 세척, 포장, 배송까지 식기 관리의 전 과정을 THE 좋은식판이 맡습니다. 원에서는 포장을 뜯어 식탁에 올리기만 하면 됩니다.</p>
     <div class="page-photo mt-48"><img src="assets/img/hero-still.jpg" alt="세척기 랙에 정렬된 스테인리스 유아 식판" width="1600" height="900"></div>
   </div>
@@ -456,8 +458,8 @@ SERVICE = f'''
     </div>
     <div class="how">
       <div class="how-item"><span class="k">1. 회수</span><h3>사용한 식기를 원에서 가져옵니다</h3><p>급식 후 남은 식기는 전용 박스에 담아 두시면 됩니다. 설거지도, 헹굼도, 보관도 필요 없습니다.</p></div>
-      <div class="how-item"><span class="k">2. 세척 · 포장</span><h3>6단계 살균 세척 후 수축 포장</h3><p>80℃ 고온수 세척부터 120℃ 살균 건조까지 거친 뒤 전수 위생 점검을 하고 수축 포장합니다.</p></div>
-      <div class="how-item"><span class="k">3. 배송</span><h3>매일 수축 포장 식기 배송</h3><p>수축 포장된 식기가 매일 원에 도착합니다. 포장을 뜯는 순간까지 살균 상태가 유지됩니다.</p></div>
+      <div class="how-item"><span class="k">2. 세척 · 포장</span><h3>5단계 세척 후 수축 포장</h3><p>애벌 불림부터 열풍 건조까지 마친 식기를 눈으로 하나씩 검수하고 수축 포장합니다.</p></div>
+      <div class="how-item"><span class="k">3. 배송</span><h3>매일 수축 포장 식기 배송</h3><p>수축 포장된 식기가 매일 원에 도착합니다. 포장을 뜯어 바로 식탁에 올리시면 됩니다.</p></div>
     </div>
   </div>
 </section>
@@ -465,8 +467,8 @@ SERVICE = f'''
 <section id="process">
   <div class="wrap">
     <div class="sec-head">
-      <h2>6단계 살균 세척 공정</h2>
-      <p>사람 손으로는 할 수 없는 온도와 압력으로, 눈에 보이지 않는 잔류물까지 걷어냅니다.</p>
+      <h2>5단계 세척 공정</h2>
+      <p>불리고 문지르고, 세 단계로 씻어 헹군 뒤 뜨거운 바람으로 말립니다.</p>
     </div>
     {steps_block()}
   </div>
@@ -481,7 +483,7 @@ SERVICE = f'''
     <div class="set-grid">
       <div class="photo"><img src="assets/img/vacuum-pack.jpg" alt="THE 좋은식판 로고가 보이는 수축 포장 식판" width="1400" height="788" loading="lazy"></div>
       <div class="items">
-        <div class="step"><h3>식판</h3><p>스테인리스 유아용 식판입니다. 코팅이 벗겨질 걱정 없이 고온 살균이 가능합니다.</p></div>
+        <div class="step"><h3>식판</h3><p>스테인리스 유아용 식판입니다. 코팅이 벗겨질 걱정 없이 매일 세척해 쓸 수 있습니다.</p></div>
         <div class="step"><h3>수저 · 포크</h3><p>아이 손에 맞는 크기의 수저와 포크를 식판과 함께 포장합니다.</p></div>
         <div class="step"><h3>간식기 (선택 옵션)</h3><p>오전·오후 간식 시간에 쓰는 간식기는 선택 옵션으로 추가할 수 있습니다. 추가하면 식판과 같은 기준으로 세척합니다.</p></div>
       </div>
@@ -494,13 +496,13 @@ SERVICE = f'''
   <div class="wrap">
     <div class="sec-head">
       <h2>가정에서 쓰는 개인 식판과<br>무엇이 다른가요</h2>
-      <p>같은 스테인리스 식판이라도 씻는 온도와 방법, 그리고 확인하는 방식이 다릅니다.</p>
+      <p>같은 스테인리스 식판이라도 씻고 말리는 방법, 그리고 확인하는 방식이 다릅니다.</p>
     </div>
     <div class="vs">
       <div class="vs-row head"><div>비교</div><div>가정 설거지</div><div>THE 좋은식판</div></div>
-      <div class="vs-row"><div>세척 온도</div><div>손이 견디는 온도의 물</div><div>80℃ 이상 고온수</div></div>
-      <div class="vs-row"><div>세제와 헹굼</div><div>세제로 씻고 손으로 헹굼</div><div>초음파 버블 세척과 3차 고온 고압 헹굼</div></div>
-      <div class="vs-row"><div>건조와 살균</div><div>자연 건조 또는 행주</div><div>120℃ 이상 고온 살균 건조</div></div>
+      <div class="vs-row"><div>세척 방법</div><div>수세미로 손 설거지</div><div>불림과 브러시 애벌 뒤 3단계 컨베이어 본세척</div></div>
+      <div class="vs-row"><div>세제와 헹굼</div><div>세제로 씻고 손으로 헹굼</div><div>깨끗한 물을 세차게 뿌려 세제와 찌꺼기 제거</div></div>
+      <div class="vs-row"><div>건조</div><div>자연 건조 또는 행주</div><div>뜨거운 바람으로 말리는 열풍 건조</div></div>
       <div class="vs-row"><div>보관</div><div>가방이나 원 선반에 보관</div><div>수축 포장 상태로 매일 도착</div></div>
       <div class="vs-row"><div>확인 방법</div><div>눈으로 보는 것 외에 없음</div><div>정기 위생검사 결과지</div></div>
     </div>
@@ -553,7 +555,7 @@ REPORT = f'''
       <p>식기 위생에서 학부모가 가장 걱정하는 네 가지를 봅니다.</p>
     </div>
     <div class="info-grid">
-      <div class="info"><h3>일반세균</h3><p>세척 후 식기 표면에 남은 세균 수를 측정합니다. 고온 살균 건조가 제대로 됐는지 보여주는 기본 지표입니다.</p></div>
+      <div class="info"><h3>일반세균</h3><p>세척 후 식기 표면에 남은 세균 수를 측정합니다. 세척과 건조가 제대로 됐는지 보여주는 기본 지표입니다.</p></div>
       <div class="info"><h3>대장균군</h3><p>분변 오염의 지표균입니다. 식중독 예방의 기준선이며, 불검출이 원칙입니다.</p></div>
       <div class="info"><h3>잔류세제</h3><p>헹굼이 끝난 뒤 식기에 남은 세제 성분을 확인합니다. 아이가 매일 삼키게 되는 양과 직결되는 항목입니다.</p></div>
       <div class="info"><h3>ATP 표면오염도</h3><p>눈에 보이지 않는 유기물 오염을 수치로 즉시 확인하는 검사입니다. 급식 현장 위생 점검에 널리 쓰입니다.</p></div>
@@ -612,7 +614,7 @@ PARTNER = f'''
     <div class="who-grid">
       <div class="who">
         <h3>식기 관리 업무가 원에서 사라집니다</h3>
-        <p>식기는 저희가 준비합니다. 회수, 살균 세척, 수축 포장, 매일 배송까지 한 번에 맡습니다.</p>
+        <p>식기는 저희가 준비합니다. 회수, 세척, 수축 포장, 매일 배송까지 한 번에 맡습니다.</p>
         <ul>
           <li>급식 후 설거지·소독·건조 업무 해소</li>
           <li>식기 보관 공간과 소독기 관리 부담 해소</li>
@@ -624,7 +626,7 @@ PARTNER = f'''
         <p>정기 위생검사 결과지를 원에 전달합니다. 식판 위생을 묻는 학부모께 말이 아니라 검사지로 답하실 수 있습니다.</p>
         <ul>
           <li>정기 위생검사 결과지 제공</li>
-          <li>6단계 살균 세척 공정 안내 자료 제공</li>
+          <li>5단계 세척 공정 안내 자료 제공</li>
           <li>ISO 14001 환경경영 · ISO 45001 안전보건 인증 사업장</li>
         </ul>
       </div>
@@ -702,7 +704,7 @@ START = f'''
   <div class="wrap">
     <p class="kicker" style="color:var(--blue);font-weight:700;margin-bottom:14px">3찬 · 4찬 선택 · 신학기 도입 안내</p>
     <h1>3찬 · 4찬, 원에 맞게 고르는<br>식판 세척 · 배송</h1>
-    <p class="lead">선생님 · 원장님께. 급식 방식에 맞는 3찬 또는 4찬 식판을 고르시면, 회수부터 6단계 살균 세척, 수축 포장, 매일 배송까지 맡아 드립니다. 3월 신학기를 앞두고 도입 상담을 받고 있습니다.</p>
+    <p class="lead">선생님 · 원장님께. 급식 방식에 맞는 3찬 또는 4찬 식판을 고르시면, 회수부터 5단계 세척, 수축 포장, 매일 배송까지 맡아 드립니다. 3월 신학기를 앞두고 도입 상담을 받고 있습니다.</p>
     <div class="cta-btns">
       <a class="btn btn-fill btn-lg" href="contact.html">도입 상담 신청</a>
       <a class="btn btn-line btn-lg" href="{KAKAO}" target="_blank" rel="noopener">{I_CHAT}카카오톡 상담</a>
@@ -715,11 +717,11 @@ START = f'''
   <div class="wrap">
     <div class="sec-head">
       <h2>어떤 서비스인가요</h2>
-      <p>어린이집·유치원 식기를 회수해 6단계로 살균 세척하고, 수축 포장해 원으로 매일 배송합니다. 원에서는 포장을 뜯어 바로 식탁에 올리기만 하면 됩니다.</p>
+      <p>어린이집·유치원 식기를 회수해 5단계로 세척하고, 수축 포장해 원으로 매일 배송합니다. 원에서는 포장을 뜯어 바로 식탁에 올리기만 하면 됩니다.</p>
     </div>
     <div class="how">
       <div class="how-item"><span class="k">1. 회수</span><h3>사용한 식기를 원에서 가져옵니다</h3><p>설거지도, 헹굼도, 보관도 원에서 하실 일이 없습니다.</p></div>
-      <div class="how-item"><span class="k">2. 세척 · 포장</span><h3>6단계 살균 세척 후 수축 포장</h3><p>80℃ 이상 고온수부터 120℃ 이상 살균 건조까지 거친 뒤 전수 위생 점검을 하고 포장합니다.</p></div>
+      <div class="how-item"><span class="k">2. 세척 · 포장</span><h3>5단계 세척 후 수축 포장</h3><p>애벌 불림부터 열풍 건조까지 마친 식기를 눈으로 하나씩 검수하고 포장합니다.</p></div>
       <div class="how-item"><span class="k">3. 배송</span><h3>매일 수축 포장 식기 배송</h3><p>수축 포장된 식기가 매일 원에 도착합니다.</p></div>
     </div>
   </div>
@@ -735,13 +737,13 @@ START = f'''
       <div class="tray-card">
         <span class="tag">구성 1</span>
         <h3>3찬 식판</h3>
-        <p>반찬 세 가지를 담는 구성입니다. 스테인리스 유아용 식판으로, 코팅이 벗겨질 걱정 없이 고온 살균이 가능합니다.</p>
+        <p>반찬 세 가지를 담는 구성입니다. 스테인리스 유아용 식판으로, 코팅이 벗겨질 걱정 없이 매일 세척해 쓸 수 있습니다.</p>
         <figure class="tray-art">{tray_svg(3, "반찬 칸 3개로 구성된 3찬 식판 도식")}<figcaption>3찬 구성 도식</figcaption></figure>
       </div>
       <div class="tray-card">
         <span class="tag">구성 2</span>
         <h3>4찬 식판</h3>
-        <p>반찬 네 가지를 담는 구성입니다. 스테인리스 유아용 식판으로, 코팅이 벗겨질 걱정 없이 고온 살균이 가능합니다.</p>
+        <p>반찬 네 가지를 담는 구성입니다. 스테인리스 유아용 식판으로, 코팅이 벗겨질 걱정 없이 매일 세척해 쓸 수 있습니다.</p>
         <figure class="tray-art">{tray_svg(4, "반찬 칸 4개로 구성된 4찬 식판 도식")}<figcaption>4찬 구성 도식</figcaption></figure>
       </div>
     </div>
@@ -814,9 +816,9 @@ ABOUT = f'''
   <div class="wrap prose">
     <h2>왜 시작했나</h2>
     <p class="mt-16">면역력이 낮은 아이들에게 식기 위생은 식단만큼 중요합니다. 그런데 원에서 매일 수십 장의 식판을 손으로 씻고 소독하는 일은 선생님들에게 큰 부담이고, 세제가 완전히 씻겼는지는 눈으로 확인할 수 없습니다.</p>
-    <p>그래서 식기 관리를 원 밖으로 가져왔습니다. 전용 세척 공장에서 80℃ 고온수, 초음파, 고압 헹굼, 120℃ 살균 건조를 거쳐 수축 포장한 식기를 매일 원으로 배송합니다. 더 이상 아이들의 위생을 걱정하지 않는 세상이 저희의 목표입니다.</p>
+    <p>그래서 식기 관리를 원 밖으로 가져왔습니다. 전용 세척 공장에서 애벌 불림과 브러시 세척, 3단계 본세척, 헹굼, 열풍 건조를 거쳐 수축 포장한 식기를 매일 원으로 배송합니다. 더 이상 아이들의 위생을 걱정하지 않는 세상이 저희의 목표입니다.</p>
     <h3>하는 일</h3>
-    <p>어린이집과 유치원의 식판, 수저·포크, 간식기를 회수해 살균 세척하고 수축 포장해 배송합니다. 정기 위생검사를 시행해 결과지를 원에 전달하고, 세척 상황을 분석해 분사량을 제어하는 AI 식기세척 장치를 직접 연구·개발합니다.</p>
+    <p>어린이집과 유치원의 식판, 수저·포크, 간식기를 회수해 세척하고 수축 포장해 배송합니다. 정기 위생검사를 시행해 결과지를 원에 전달하고, 세척 상황을 분석해 분사량을 제어하는 AI 식기세척 장치를 직접 연구·개발합니다.</p>
   </div>
 </section>
 
@@ -905,10 +907,10 @@ CONTACT = f'''
 '''
 
 PAGES = [
-    ("index.html", "THE 좋은식판 | 어린이집·유치원 식기 살균 세척 · 수축 포장 배송",
-     "아이가 매일 쓰는 식판, 세제 한 방울도 남기지 않습니다. 6단계 살균 세척을 거쳐 수축 포장한 식기를 매일 어린이집·유치원으로 배송하는 영유아 식기 케어 서비스.", HOME, True),
+    ("index.html", "THE 좋은식판 | 어린이집·유치원 식기 세척 · 수축 포장 배송",
+     "아이가 매일 쓰는 식판, 세제 한 방울도 남기지 않습니다. 5단계 세척을 거쳐 수축 포장한 식기를 매일 어린이집·유치원으로 배송하는 영유아 식기 케어 서비스.", HOME, True),
     ("service.html", "서비스 소개 | THE 좋은식판",
-     "회수, 6단계 살균 세척, 수축 포장, 매일 배송까지. 어린이집·유치원 식기 관리의 전 과정을 THE 좋은식판이 맡습니다.", SERVICE, False),
+     "회수, 5단계 세척, 수축 포장, 매일 배송까지. 어린이집·유치원 식기 관리의 전 과정을 THE 좋은식판이 맡습니다.", SERVICE, False),
     ("report.html", "안심 위생 리포트 | THE 좋은식판",
      "교육·보육기관 안전 기준에 맞춘 정기 위생검사 결과지를 원에 그대로 전달합니다. 일반세균, 대장균군, 잔류세제, ATP 표면오염도.", REPORT, False),
     ("partnership.html", "교육기관 도입 안내 | THE 좋은식판",
@@ -918,7 +920,7 @@ PAGES = [
     ("contact.html", "신청 · 문의 | THE 좋은식판",
      "카카오톡 상담, 전화 1668-5243, 이메일로 서비스 신청과 도입 상담을 받습니다. 평일 09:00–18:00.", CONTACT, False),
     ("start.html", "신학기 도입 안내 | THE 좋은식판",
-     "어린이집·유치원 선생님·원장님께. 3찬·4찬 식판 중 원에 맞게 고르는 식기 살균 세척·수축 포장 매일 배송 서비스. 3월 신학기를 앞두고 도입 상담을 받습니다.", START, False),
+     "어린이집·유치원 선생님·원장님께. 3찬·4찬 식판 중 원에 맞게 고르는 식기 세척·수축 포장 매일 배송 서비스. 3월 신학기를 앞두고 도입 상담을 받습니다.", START, False),
 ]
 
 def main():
